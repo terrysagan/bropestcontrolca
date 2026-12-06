@@ -1,0 +1,727 @@
+﻿
+* {
+  box-sizing: border-box; /* Keeps padding/borders inside the element's width */
+  margin: 0;
+  padding: 0;
+}
+
+  html
+  {width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+body {
+ font-family: system-ui, -apple-system, sans-serif;  
+  min-height: 100vh; 
+  box-sizing: border-box; 
+ 
+
+}
+main {
+  width: 100%;          /* Takes up 90% of the screen on mobile */
+  max-width: 1280px;    /* Caps the width at 960px on larger screens */
+  margin: 0 auto;      /* Centers the <main> element horizontally */
+  padding-right: 30px;
+  padding-left: 30px;
+}
+
+@media (max-width: 768px) {
+  /* Target common block elements and containers */
+  div, section, article, aside, header, footer,  nav, form {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+main {  
+  padding-right: 15px;
+  padding-left: 15px;
+}
+}
+
+
+img {max-inline-size: 100%;}
+h1 {font-size: clamp(2.25rem, 5vw, 3rem);}
+h2 {font-size: clamp(2rem, 4vw, 2.50rem);}
+h3 {font-size: clamp(1.75rem, 3.5vw, 2rem);}
+h4 {font-size: clamp(1.50rem, 3vw, 1.75rem);}
+h5 {font-size: clamp(1.25rem, 2.5vw, 1.50rem);}
+h6 {font-size: clamp(1.25rem, 2.5vw, 1.25rem);}
+
+a:link {
+        text-decoration: none;
+      }
+
+   
+.btn a{
+	display: block;
+	width: 180px;
+	height: 35px;
+	border: 2px solid #fb2274;
+	line-height: 35px;
+	margin: 25px auto 0;
+	color: #fb2274;
+	text-align: center;
+}
+
+/*=================TOP BANNER ON HEADER  ----------------------*/
+ .top-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 15%;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e0e0e0;
+      height: auto;  
+      width:100%;
+     
+    }
+    /* Contact Info Container */
+    .contact-info {
+      display: flex;
+      gap: 20px;
+      align-items: center;      
+    }
+    .contact-info a {
+      text-decoration: none;
+      color: #333333;
+      font-weight: bold;
+      font-size: 15px;    
+      transition: 0.2s ease-out all;
+    }
+    .contact-info a:hover {
+      cursor: pointer;
+      transform: scale(1.05);
+       transition: all 1s ease;
+       color:red;
+    }
+     /* Mobile Responsiveness */
+    @media (max-width: 740px) {
+      .top-banner {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;   
+      }
+      .contact-info {
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 0px;
+      }     
+    }
+/* -------END TOP BANNER ON HEADER-------------------*/
+/*=========== START HEADER (menu)  ============================*/
+/*------------Navbar logo ------*/
+.logo { 
+  width: 30%;      /* Or any width you prefer */
+  max-width: 150px;/* Optional: sets a cap on size */
+margin-left: 60px; 
+}  
+@media (max-width: 768px) {  
+ .logo {   
+margin-left: 20px; 
+}  
+}
+.logo img{  
+  max-width: 100%;  /* Ensures it doesn't overflow the div */
+  height: auto;     /* Maintains aspect ratio */
+  display: block;
+  border-radius: 1%;   /* Removes unwanted whitespace at the bottom */
+}
+/*------------End Navbar logo ------*/
+
+    /* Navbar Container */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+     background-color:#153010;
+      color: #fff;
+      padding: 1rem 1.5rem;
+      position: relative;
+    }
+/*
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #fff;
+    }*/
+
+    /* Hide the checkbox input */
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Hamburger Icon (Hidden on Desktop) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: #fff;
+      border-radius: 3px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Navigation Links (Desktop Horizontal Layout) */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    
+      width: 50%;
+    }
+
+    .nav-links a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    /* Sub-dropdown inside the menu */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #334155;
+      list-style: none;
+      min-width: 160px;
+      border-radius: 4px;
+      padding: 0.5rem 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .dropdown-menu li a {
+      display: block;
+      padding: 0.5rem 1rem;
+      font-size: 14px;
+     letter-spacing: .05rem;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: #475569;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    /* Mobile Styles (Breakpoint at 768px) */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #1e293b;
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+        border-top: 1px solid #334155;
+      }
+
+      /* Show menu when checkbox is checked */
+      .menu-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      /* Mobile sub-dropdown adjustments */
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        background-color: #0f172a;
+        margin-top: 0.5rem;
+      }
+
+      /* Animate Hamburger to "X" */
+      .menu-toggle:checked ~ .hamburger span:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+      }
+
+      .menu-toggle:checked ~ .hamburger span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle:checked ~ .hamburger span:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+      }
+    }
+ /*==================   END HEADER (menu)  ================*/ 
+
+  /*====================== SECTION 1 ShowCase =================  */
+.service-areas{
+    width: 100%;   
+    margin: 0 auto;
+}
+.service-container{
+   padding: 20px;
+   margin: 0 50px 0 50px;
+}
+.service-container h2,p{
+    text-align: center;   
+}
+.service-container p{
+    margin-top: 10px;
+    margin-bottom: 30px;
+  }
+.all-areas{
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.areas{
+    width: 100%;
+    height: 320px;
+    position: relative;
+}
+
+.areas-imge{
+    width: 100%;
+    height: 320px;
+    object-fit: cover;   
+}
+.areas-details{
+    position: absolute;
+    top: 0;
+    width: 50%;
+    background-color: rgba(0, 0, 0, 0.8);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #fff;
+}
+.areas-details .city-name{
+    font-size: 30px;
+}
+.areas-details h4{
+   text-align: center; 
+   margin: 0%;
+}
+
+.areas-details h5{
+   text-align: center;
+   padding: 0 20px 0 20px; 
+}
+.areas .areas-imge{
+    width: 100%;
+    height: 100%;
+}
+.areas-link-btn{
+    text-decoration: none;
+    color: #fff;
+    display: inline-block;
+    background-color: red;
+    text-align: center;
+    padding: 12px 26px;
+    border-radius: 20px;
+}
+@media screen and (max-width: 768px) {
+ .servic-areas{
+    width: 100%;    
+}
+.service-container{
+      margin: 0 10px 0 10px;
+}
+.areas{
+    width: 100%;   
+    position: relative;
+    min-height: 20dvh;
+}
+
+.areas-details{   
+    width: 70%;    
+}
+.areas-link-btn{   
+    padding: 8px 10px;
+    border-radius: 15px;
+}
+}
+@media screen and (max-width: 400px) {
+ 
+.areas{
+    width: 100%;   
+    position: relative;
+    min-height: 60dvh;
+}
+}
+ /*====================== SECTION 1 ShowCase =================  */
+
+/*=================SECTIOLN 2 "plain Text Para" pest control services ==========*/
+.pest-control-services {
+  padding: 0 10%;
+  margin: 0 auto; 
+  text-decoration: none;  
+}
+.pest-control-services h3 { 
+  text-decoration: none;
+  /*font-size: 50px;*/ 
+  margin-bottom: 0px; 
+}
+
+.pest-control-services h4 { 
+  text-decoration: none;
+  /*font-size: 26px;*/
+   margin-bottom: 0px; 
+}
+
+.pest-control-services li{ 
+  margin-left: 20px;
+  line-height: 2.5;    
+  font-weight: 400;
+  font-size:18px;
+    }
+
+@media (max-width:1000px){
+.pest-control-services {
+  padding: 0 10%;
+}
+}
+@media (max-width:760px){  
+.pest-control-services {  
+  padding:0 30px 0 30px;
+}
+.pest-control-services h3 {  
+  font-size: 26px; 
+}
+.pest-control-services h4 { 
+    font-size: 24px;   
+}
+.pest-control-services li{ 
+     font-size:18px;
+     margin-left: -20px;
+     padding: 0;
+     text-align: left;
+}
+}
+/*=================END  SECTIOLN 2 "plain Text Para" pest control services ==========*/
+
+/*================= SECTION 3  "phone+email+wapp three boxs with headline"================*/
+.contact-headline {
+  display: flex;
+  width: 100%;
+  justify-content:center;
+  align-items: center;
+  justify-content: center;  
+  margin: 0px;
+  padding-right:50px;
+  padding-left:50px; */
+  display: grid;
+  place-items: center;
+ }
+
+.contact-headline ul{
+  display: flex; 
+  flex-wrap: wrap;
+  justify-content:center;
+  align-items: center;
+  justify-content: center;  
+  margin: 0px;
+  padding-right:50px;
+  padding-left:50px; 
+ background-color: #b6e2d3;
+ text-align: center;
+ line-height: 1.8;
+}
+
+@media (max-width: 800px) { 
+.contact-headline {  
+  padding-right:10px;
+  padding-left:10px;  
+}
+}
+.contact-headline h3, h5{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 40px 10px 40px;
+}
+
+.contact-headline-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex-flow: wrap; 
+  gap: 5px;
+  margin: 20px 40px 0 40px; 
+
+}
+.headline-subcontainer {
+  width: 30%;
+  height: auto;
+  background: #fff;
+  border: 1px solid #ccc;
+  margin-bottom: 50px;
+  transition: 0.3s; 
+  padding: 0px 5px;
+  text-align: center;
+  border: 1px solid black;
+}
+.pest-gridimage {
+  object-fit: cover;
+  width:60px;
+  height: 60px;
+  margin-top: 10px;
+}
+.headline-subcontainer h5{ 
+  margin-top:10px;  
+}
+
+.headline-subcontainer p{ 
+  margin: 10px;
+   padding-bottom: 10px;   
+}
+.headline-subcontainer a{ 
+padding:5px 10px 5px 10px;
+  border: blue solid 1px; 
+}
+.headline-subcontainer .btn {
+  display: inline-block;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(to right, #ff416c, #ff4b2b);
+ margin-top: 0px;
+   margin-bottom: 10px;*/
+  text-decoration: none;
+  padding: 5px 5px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.headline-subcontainer:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px -10px rgba(0, 0, 0, 0.25);
+}
+
+@media screen and (max-width: 1000px) {
+  .headline-subcontainer {
+    width: 40%;
+  }
+}
+
+@media screen and (max-width: 860px) {
+  .headline-subcontainer {
+    width: 42%;
+  }
+}
+@media screen and (max-width: 620px) {
+ 
+  .headline-subcontainer {
+    width: 100%;
+  }
+}
+
+/*==============  END SECTION 3  "phone+email+wapp three boxs with headline"==============*/
+
+  /*=====================  SECTION 4  LOCATIONS  PESTS IMAGES/TEXT ===================  */
+.locations{
+    width: 100%;   
+    margin: 0 auto;
+}
+.locations-container{
+   padding: 20px;
+   margin: 0 50px 0 50px;
+}
+.locations-container h2,p{
+    text-align: center;   
+}
+.locations-container p{
+    margin-top: 10px;
+    margin-bottom: 30px;
+  }
+.cities{
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.city{
+    width: 100%;
+    height: 320px;
+    position: relative;
+}
+
+.location-imge{
+    width: 100%;
+    height: 320px;
+    object-fit: cover;   
+}
+.city-details{
+    position: absolute;
+    top: 0;
+    width: 50%;
+    background-color: rgba(0, 0, 0, 0.8);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #fff;
+}
+.city-details .city-name{
+    font-size: 30px;
+}
+.city-details h4{
+   text-align: center; 
+   margin: 0%;
+}
+
+.city-details p{
+   text-align: center;
+   padding: 0 10px 0 10px; 
+}
+.city .location-imge{
+    width: 100%;
+    height: 100%;
+}
+.city-link-btn{
+    text-decoration: none;
+    color: #fff;
+    display: inline-block;
+    background-color: red;
+    text-align: center;
+    padding: 12px 26px;
+    border-radius: 20px;
+}
+@media screen and (max-width: 768px) {
+ .locations{
+    width: 100%;    
+}
+.locations-container{
+      margin: 0 10px 0 10px;
+}
+.city{
+    width: 100%;   
+    position: relative;
+    min-height: 20dvh;
+}
+
+.city-details{   
+    width: 70%;    
+}
+.city-link-btn{   
+    padding: 8px 10px;
+    border-radius: 15px;
+}
+}
+@media screen and (max-width: 400px) {
+ 
+.city{
+    width: 100%;   
+    position: relative;
+    min-height: 60dvh;
+}
+}
+ /*=====================  SECTION 4  LOCATIONS  PESTS IMAGES/TEXT ===================   */
+
+/*================FOTTER=====================*/
+
+.site-footer {
+background-color:#153010;
+  color: #f8fafc;
+  padding: 3rem 1.5rem 1.5rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-left: 1rem;
+}
+.footer-col h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  margin-left: rem;
+}
+.footer-col {   
+ width: 100%;
+ max-width: 30rem;
+ margin-left: 16px;
+}
+.footer-col p {   
+  margin-left: rem;
+  width: 300px;
+  max-width: 100%;
+  text-align: left;
+}
+.footer-col p,
+.footer-col li {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #cbd5e1;  
+}
+.footer-col ul {
+  list-style: none;
+}
+.footer-col ul li {
+  margin-bottom: 0.5rem;
+   width: 215px;
+
+}
+.footer-col a {
+  color: #cbd5e1;
+  text-decoration: none; 
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.footer-col a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+.footer-bottom {
+  max-width: 1100px;
+  margin: 2.5rem auto 0;
+  padding-top: rem;
+  border-top: 1px solid #334155;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  padding-bottom: 2rem;
+}
+/* Stack columns into 1 column on mobile */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+
+  }
+}
+@media (min-width: 325px) and (max-width: 600px) { 
+.footer-container {
+    grid-template-columns: 1fr;    
+  }
+}
+/*===============FOOTER=============================*/
